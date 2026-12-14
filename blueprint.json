@@ -1,0 +1,35 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "meta": {
+    "title": "Agency Care Portal demo",
+    "description": "Installs the plugin and loads sample data for a fictional landscaping client.",
+    "author": "vaibhav-kumar-dev",
+    "categories": ["Client portal"]
+  },
+  "landingPage": "/wp-admin/admin.php?page=acp-overview",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "login",
+      "username": "admin",
+      "password": "password"
+    },
+    {
+      "step": "installPlugin",
+      "pluginData": {
+        "resource": "url",
+        "url": "https://raw.githubusercontent.com/vaibhav-kumar-dev/agency-care-portal/main/dist/agency-care-portal.zip"
+      },
+      "options": {
+        "activate": true
+      }
+    },
+    {
+      "step": "runPHP",
+      "code": "<?php require_once '/wordpress/wp-load.php'; \\ACP\\Demo::seed( true ); update_option( 'blogname', 'Alder & Stone Landscaping' ); update_user_meta( 1, 'show_welcome_panel', 0 ); foreach ( array( 'hello-world' => 'post', 'sample-page' => 'page' ) as $acp_slug => $acp_type ) { $acp_post = get_page_by_path( $acp_slug, OBJECT, $acp_type ); if ( $acp_post ) { wp_delete_post( $acp_post->ID, true ); } }"
+    }
+  ]
+}
